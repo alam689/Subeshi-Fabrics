@@ -1,0 +1,48 @@
+# Builds the store and publishes it to GitHub Pages (the gh-pages branch) on every push to main.
+# The site is the in-browser demo: no server, all data stays in the visitor's browser.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        run: npm ci --prefix web
+
+      - name: Build
+        # Served from https://<user>.github.io/<repo>/, so every URL needs the repo name in front.
+        run: npm --prefix web run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      - name: Single-page app fallback
+        # GitHub Pages answers unknown paths (e.g. /p/muslin-saree) with 404.html: make it the app.
+        run: |
+          cp web/dist/index.html web/dist/404.html
+          touch web/dist/.nojekyll
+
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: web/dist
+          force_orphan: true
