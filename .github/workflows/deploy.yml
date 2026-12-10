@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
@@ -17,6 +19,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -41,8 +46,20 @@ jobs:
           cp web/dist/index.html web/dist/404.html
           touch web/dist/.nojekyll
 
-      - uses: peaceiris/actions-gh-pages@v4
+      # Works with either Pages setting (Settings → Pages → Source):
+      # "Deploy from a branch" serves the gh-pages branch; "GitHub Actions" takes the artifact below.
+      - name: Publish gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: web/dist
           force_orphan: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - name: Deploy (when the source is "GitHub Actions")
+        id: pages
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
