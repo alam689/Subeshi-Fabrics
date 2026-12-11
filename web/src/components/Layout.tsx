@@ -142,8 +142,8 @@ function CategoryNav() {
 function Footer() {
   const { t } = useI18n()
   return (
-    <footer className="mt-16 bg-wine-950">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm text-wine-100/80 sm:grid-cols-3">
+    <footer className="mt-16 bg-navy-950">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm text-navy-100/80 sm:grid-cols-3">
         <div className="space-y-3">
           <Logo light />
           <p>{t('footer.about')}</p>
@@ -157,7 +157,7 @@ function Footer() {
           </p>
         </div>
         <div>
-          <h4 className="eyebrow mb-3 text-gold-300">{t('footer.policies')}</h4>
+          <h4 className="eyebrow mb-3 text-mint-300">{t('footer.policies')}</h4>
           <ul className="space-y-2">
             {(['terms', 'returns', 'delivery', 'privacy'] as const).map((k) => (
               <li key={k}>
@@ -167,7 +167,7 @@ function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className="eyebrow mb-3 text-gold-300">{t('footer.help')}</h4>
+          <h4 className="eyebrow mb-3 text-mint-300">{t('footer.help')}</h4>
           <ul className="space-y-2">
             <li><Link to="/orders" className="hover:text-white">{t('nav.orders')}</Link></li>
             <li><Link to="/account" className="hover:text-white">{t('nav.account')}</Link></li>
@@ -182,7 +182,7 @@ function Footer() {
 function DemoBar() {
   const { t } = useI18n()
   return (
-    <div className="bg-wine-950 px-4 py-1.5 text-center text-xs text-wine-100/80">
+    <div className="bg-navy-950 px-4 py-1.5 text-center text-xs text-navy-100/80">
       {t('demo.note')}{' '}
       <button
         type="button"

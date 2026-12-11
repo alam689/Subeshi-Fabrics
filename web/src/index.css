@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
 @theme {
+  /* Navy and mint, from HomeBasket: the footer and the demo bar */
+  --color-navy-100: #d9e4f5;
+  --color-navy-800: #102a52;
+  --color-navy-900: #0b1d3a;
+  --color-navy-950: #071428;
+  --color-mint-300: #6ee7bd;
+  --color-mint-400: #34d3a0;
   --font-sans: "Inter", "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Cormorant Garamond", "Hind Siliguri", Georgia, serif;
   /* Wine: the Subeshi brand colour, used for surfaces and primary actions */
