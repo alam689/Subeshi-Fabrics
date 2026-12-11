@@ -2,6 +2,7 @@
 
 @theme {
   /* Navy and mint, from HomeBasket: the footer and the demo bar */
+  --color-navy-50: #eef3fb;
   --color-navy-100: #d9e4f5;
   --color-navy-800: #102a52;
   --color-navy-900: #0b1d3a;

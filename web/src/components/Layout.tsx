@@ -42,7 +42,7 @@ function SearchBox({ initial }: { initial: string }) {
         placeholder={t('search.placeholder')}
         aria-label={t('search.placeholder')}
       />
-      <button type="submit" className="absolute top-1 right-1 grid h-[calc(100%-0.5rem)] place-items-center rounded-full bg-wine-800 px-3 text-white hover:bg-wine-700" aria-label="Search">
+      <button type="submit" className="absolute top-1 right-1 grid h-[calc(100%-0.5rem)] place-items-center rounded-full bg-navy-900 px-3 text-white hover:bg-navy-800" aria-label="Search">
         <IconSearch className="h-4 w-4" />
       </button>
     </form>
@@ -104,7 +104,7 @@ function Header() {
               {t('nav.login')}
             </Link>
           )}
-          <Link to="/cart" className="btn-primary ml-1 rounded-full! px-3 py-1.5" aria-label={t('nav.cart')}>
+          <Link to="/cart" className="ml-1 inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-3 py-1.5 font-semibold text-white hover:bg-navy-800" aria-label={t('nav.cart')}>
             <IconBag className="h-4.5 w-4.5" /> <span>{count}</span>
           </Link>
         </nav>
@@ -121,7 +121,7 @@ function CategoryNav() {
   const { categories } = useCatalog()
   const { t, L } = useI18n()
   const pill = (active: boolean) =>
-    `flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 ${active ? 'bg-wine-800 text-white' : 'text-stone-600 hover:bg-wine-50 hover:text-wine-800'}`
+    `flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 ${active ? 'bg-navy-900 text-white' : 'text-stone-600 hover:bg-navy-50 hover:text-navy-900'}`
   return (
     <nav className="border-t border-stone-100 bg-white" aria-label="Categories">
       <div className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-2 text-sm">
@@ -152,9 +152,9 @@ function Footer() {
             <br />
             {t('footer.hours')}
           </p>
-          <p className="flex items-center gap-2 font-semibold text-white">
+          <a href="tel:+8801681135767" className="flex items-center gap-2 font-semibold text-white hover:text-mint-300">
             <IconPhone /> {t('top.call')}
-          </p>
+          </a>
         </div>
         <div>
           <h4 className="eyebrow mb-3 text-mint-300">{t('footer.policies')}</h4>
